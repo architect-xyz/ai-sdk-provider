@@ -2,4 +2,4 @@
 '@liquid/ai-sdk-provider': minor
 ---
 
-Add the Liquid Inference provider for the Vercel AI SDK.
+Add the Architect Inference provider for the Vercel AI SDK.

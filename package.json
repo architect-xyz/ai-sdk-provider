@@ -1,7 +1,16 @@
 {
   "name": "@liquid/ai-sdk-provider",
   "version": "0.1.0",
-  "description": "Liquid Inference provider for the Vercel AI SDK",
+  "description": "Architect Inference provider for the Vercel AI SDK: an auction exchange for LLM inference, with a price cap on each request",
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "ai-sdk-provider",
+    "architect-inference",
+    "llm",
+    "inference"
+  ],
+  "homepage": "https://architect.co/inference/docs/connect-vercel-ai-sdk",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
