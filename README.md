@@ -1,8 +1,12 @@
 # @liquid/ai-sdk-provider
 
-The Liquid Inference provider for the [Vercel AI SDK](https://ai-sdk.dev).
-It wraps `@ai-sdk/openai-compatible` and sends each request to the exchange
-through Chat Completions.
+The [Architect Inference](https://architect.co/inference/) provider for the
+[Vercel AI SDK](https://ai-sdk.dev). Architect Inference is an auction exchange
+for LLM inference, from [Architect](https://architect.co). It auctions each
+request, fixes a price cap before the first token and charges for the tokens
+used. This package wraps `@ai-sdk/openai-compatible` and sends each request to
+the exchange through Chat Completions. The guide is
+[Vercel AI SDK](https://architect.co/inference/docs/connect-vercel-ai-sdk).
 
 ```typescript
 import { generateText } from 'ai'
@@ -46,3 +50,21 @@ It bumps the version and writes `CHANGELOG.md`. Merging that PR publishes the pa
 with provenance, and tags the release on GitHub. The workflow needs the `NPM_TOKEN` secret.
 
 To publish by hand, run `npm run version`, then `npm run release`.
+
+## Links
+
+- [Architect Inference](https://architect.co/inference/): the exchange.
+- [Documentation](https://architect.co/inference/docs): guides for each app and API.
+- [Models](https://architect.co/inference/models): the models on the exchange and their prices.
+
+Other open-source tools for Architect Inference:
+
+| Repository                                                                              | What it is                                                 |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [arc-cli](https://github.com/architect-xyz/arc-cli)                                     | The `arc` command. It runs a coding agent on the exchange. |
+| [liquid-inference-guide](https://github.com/architect-xyz/liquid-inference-guide)       | Setup guides, agent skills and reference provider code.    |
+| [openclaw-liquid-inference](https://github.com/architect-xyz/openclaw-liquid-inference) | The plugin for OpenClaw.                                   |
+| [hermes-liquid-inference](https://github.com/architect-xyz/hermes-liquid-inference)     | The plugin for Hermes Agent.                               |
+| [liquid-dify-plugin](https://github.com/architect-xyz/liquid-dify-plugin)               | The plugin for Dify.                                       |
+| [liquid-dsh-plugin](https://github.com/architect-xyz/liquid-dsh-plugin)                 | The plugin for DeepSeek Harness.                           |
+| [comfyui-liquid-inference](https://github.com/architect-xyz/comfyui-liquid-inference)   | The image and video nodes for ComfyUI.                     |

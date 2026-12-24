@@ -53,7 +53,7 @@ export function createLiquid(settings: LiquidProviderSettings = {}): LiquidProvi
     const apiKey = loadApiKey({
       apiKey: settings.apiKey,
       environmentVariableName: 'LIQUID_API_KEY',
-      description: 'Liquid Inference',
+      description: 'Architect Inference',
     })
     const headers = new Headers(init?.headers)
     headers.set('authorization', `Bearer ${apiKey}`)
