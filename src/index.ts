@@ -1,8 +1,8 @@
-export { createLiquid, liquid, DEFAULT_BASE_URL, DEFAULT_CAP_USD } from './provider.js'
-export type { LiquidProvider, LiquidProviderSettings } from './provider.js'
+export { createArchitect, architect, DEFAULT_BASE_URL, DEFAULT_CAP_USD } from './provider.js'
+export type { ArchitectProvider, ArchitectProviderSettings } from './provider.js'
 export type {
   ExchangeRules,
-  LiquidCallOptions,
-  LiquidExchangeBlock,
-  LiquidProviderMetadata,
+  ArchitectCallOptions,
+  ArchitectExchangeBlock,
+  ArchitectProviderMetadata,
 } from './rules.js'

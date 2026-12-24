@@ -54,13 +54,13 @@ export interface ExchangeRules {
   }
 }
 
-/** The options of one call: `providerOptions: { liquid: { exchange: { ... } } }`. */
-export interface LiquidCallOptions {
+/** The options of one call: `providerOptions: { architect: { exchange: { ... } } }`. */
+export interface ArchitectCallOptions {
   exchange?: ExchangeRules
 }
 
 /** The receipt summary that the exchange adds to each response. */
-export interface LiquidExchangeBlock {
+export interface ArchitectExchangeBlock {
   job_id: string
   provider_slug?: string
   offer_id?: string | null
@@ -76,7 +76,7 @@ export interface LiquidExchangeBlock {
   [key: string]: unknown
 }
 
-/** What the provider returns in `providerMetadata.liquid`. */
-export interface LiquidProviderMetadata {
-  exchange: LiquidExchangeBlock
+/** What the provider returns in `providerMetadata.architect`. */
+export interface ArchitectProviderMetadata {
+  exchange: ArchitectExchangeBlock
 }
