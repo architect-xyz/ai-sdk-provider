@@ -9,13 +9,13 @@ export const DEFAULT_BASE_URL = 'https://router.inference.ai.exchange/v1'
 /** The cap of a request when `capUsd` is not set. */
 export const DEFAULT_CAP_USD = 1
 
-export interface LiquidProviderSettings {
-  /** Defaults to the `LIQUID_API_KEY` environment variable. Read when a request starts. */
+export interface ArchitectProviderSettings {
+  /** Defaults to the `ARCHITECT_API_KEY` environment variable. Read when a request starts. */
   apiKey?: string
-  /** Defaults to `LIQUID_BASE_URL`, then to the public router. It ends in `/v1`. */
+  /** Defaults to `ARCHITECT_BASE_URL`, then to the public router. It ends in `/v1`. */
   baseURL?: string
   /**
-   * The most one request can cost, in USD. It is sent as `x-liquid-cap-usd`.
+   * The most one request can cost, in USD. It is sent as `x-architect-cap-usd`.
    * Defaults to 1. Use `null` to send no header, and set a cap in `exchange`.
    */
   capUsd?: number | null
@@ -27,7 +27,7 @@ export interface LiquidProviderSettings {
   includeUsage?: boolean
 }
 
-export type LiquidProvider = OpenAICompatibleProvider<string, string, string, string>
+export type ArchitectProvider = OpenAICompatibleProvider<string, string, string, string>
 
 type Plain = Record<string, unknown>
 
@@ -43,16 +43,16 @@ function merge(base: Plain, over: Plain): Plain {
   return out
 }
 
-export function createLiquid(settings: LiquidProviderSettings = {}): LiquidProvider {
+export function createArchitect(settings: ArchitectProviderSettings = {}): ArchitectProvider {
   const baseURL =
-    withoutTrailingSlash(settings.baseURL ?? process.env.LIQUID_BASE_URL) ?? DEFAULT_BASE_URL
+    withoutTrailingSlash(settings.baseURL ?? process.env.ARCHITECT_BASE_URL) ?? DEFAULT_BASE_URL
   const capUsd = settings.capUsd === undefined ? DEFAULT_CAP_USD : settings.capUsd
   const upstream: FetchFunction = settings.fetch ?? globalThis.fetch
 
   const authorized: FetchFunction = (input, init) => {
     const apiKey = loadApiKey({
       apiKey: settings.apiKey,
-      environmentVariableName: 'LIQUID_API_KEY',
+      environmentVariableName: 'ARCHITECT_API_KEY',
       description: 'Architect Inference',
     })
     const headers = new Headers(init?.headers)
@@ -63,10 +63,10 @@ export function createLiquid(settings: LiquidProviderSettings = {}): LiquidProvi
   const defaults = settings.exchange
 
   return createOpenAICompatible({
-    name: 'liquid',
+    name: 'architect',
     baseURL,
     headers: {
-      ...(capUsd === null ? {} : { 'x-liquid-cap-usd': String(capUsd) }),
+      ...(capUsd === null ? {} : { 'x-architect-cap-usd': String(capUsd) }),
       ...settings.headers,
     },
     fetch: authorized,
@@ -81,5 +81,5 @@ export function createLiquid(settings: LiquidProviderSettings = {}): LiquidProvi
   })
 }
 
-/** The provider with the default settings. It reads `LIQUID_API_KEY` when a request starts. */
-export const liquid: LiquidProvider = createLiquid()
+/** The provider with the default settings. It reads `ARCHITECT_API_KEY` when a request starts. */
+export const architect: ArchitectProvider = createArchitect()

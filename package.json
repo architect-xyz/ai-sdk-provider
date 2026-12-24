@@ -1,5 +1,5 @@
 {
-  "name": "@liquid/ai-sdk-provider",
+  "name": "@architect-xyz/ai-sdk-provider",
   "version": "0.1.0",
   "description": "Architect Inference provider for the Vercel AI SDK: an auction exchange for LLM inference, with a price cap on each request",
   "keywords": [
